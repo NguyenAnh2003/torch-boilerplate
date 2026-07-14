@@ -7,11 +7,11 @@ import torch
 from omegaconf import DictConfig, OmegaConf
 
 from data.datamodule import DataModule
-from utils.registry import build_model
-from modules.trainer import Trainer
-from modules.distributed import cleanup_distributed, setup_distributed
-from modules.logger import ExperimentLogger, setup_logging
-from utils.seed import seed_everything
+from modules.utils.registry import build_model
+from modules.submodules.trainer import Trainer
+from modules.submodules.distributed import cleanup_distributed, setup_distributed
+from modules.submodules.logger import ExperimentLogger, setup_logging
+from modules.utils.seed import seed_everything
 
 
 @hydra.main(version_base=None, config_path="configs", config_name="config")

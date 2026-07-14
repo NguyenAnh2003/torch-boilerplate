@@ -7,13 +7,13 @@ import torch
 from omegaconf import DictConfig, OmegaConf
 
 from data.datamodule import DataModule
-from utils.registry import build_model
-from modules.checkpoint import CheckpointManager
-from modules.distributed import DistributedContext
-from modules.ema import ModelEMA
-from modules.logger import setup_logging
-from metrics.train_metrics import AverageMeter
-from utils.seed import seed_everything
+from modules.utils.registry import build_model
+from modules.submodules.checkpoint import CheckpointManager
+from modules.submodules.distributed import DistributedContext
+from modules.submodules.ema import ModelEMA
+from modules.submodules.logger import setup_logging
+from modules.metrics.train_metrics import AverageMeter
+from modules.utils.seed import seed_everything
 
 logger = logging.getLogger(__name__)
 

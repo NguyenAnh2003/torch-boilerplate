@@ -1,7 +1,7 @@
 import torch
 from omegaconf import OmegaConf
 
-from utils.registry import build_model
+from modules.utils.registry import build_model
 
 
 def test_simple_cnn_forward_shape():

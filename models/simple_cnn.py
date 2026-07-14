@@ -5,7 +5,7 @@ from __future__ import annotations
 import torch.nn as nn
 from omegaconf import DictConfig
 
-from utils.registry import register_model
+from modules.utils.registry import register_model
 
 
 class ConvBlock(nn.Module):

@@ -13,12 +13,12 @@ from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
-from modules.checkpoint import CheckpointManager
-from modules.distributed import DistributedContext, reduce_mean
-from modules.ema import ModelEMA
-from modules.logger import ExperimentLogger
-from modules.schedulers import build_scheduler
-from metrics.train_metrics import AverageMeter, EarlyStopping, accuracy
+from modules.submodules.checkpoint import CheckpointManager
+from modules.submodules.distributed import DistributedContext, reduce_mean
+from modules.submodules.ema import ModelEMA
+from modules.submodules.logger import ExperimentLogger
+from modules.submodules.schedulers import build_scheduler
+from modules.metrics.train_metrics import AverageMeter, EarlyStopping, accuracy
 
 logger = logging.getLogger(__name__)
 

@@ -4,9 +4,9 @@ from omegaconf import DictConfig
 from torch.utils.data import DataLoader, Dataset
 from torch.utils.data.distributed import DistributedSampler
 
-from utils.registry import build_datasets
-from modules.distributed import DistributedContext
-from utils.seed import worker_init_fn
+from modules.utils.registry import build_datasets
+from modules.submodules.distributed import DistributedContext
+from modules.utils.seed import worker_init_fn
 
 
 class DataModule:
