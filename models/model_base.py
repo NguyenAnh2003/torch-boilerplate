@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Optional
 import torch.nn as nn
 
 
@@ -17,5 +17,9 @@ class BaseModel(nn.Module):
         loss = self.loss_func(outputs, targets)
         return loss
 
-    def forward(self, inputs, labels):
+    def forward(self, inputs, labels: Optional[Any] = None):
+        
+        if labels is not None:
+            pass
+        
         return BaseModelOutput()

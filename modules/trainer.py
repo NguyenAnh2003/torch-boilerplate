@@ -18,7 +18,7 @@ from modules.distributed import DistributedContext, reduce_mean
 from modules.ema import ModelEMA
 from modules.logger import ExperimentLogger
 from modules.schedulers import build_scheduler
-from metrics.train_metrics import AverageMeter, EarlyStopping
+from metrics.train_metrics import AverageMeter, EarlyStopping, accuracy
 
 logger = logging.getLogger(__name__)
 
@@ -230,14 +230,14 @@ class Trainer:
 
         self.optimizer.zero_grad(set_to_none=True)
         with torch.set_grad_enabled(train):
-            for step, (images, targets) in enumerate(pbar):
-                images = images.to(self.device, non_blocking=True)
+            for step, (inputs, targets) in enumerate(pbar):
+                inputs = inputs.to(self.device, non_blocking=True)
                 targets = targets.to(self.device, non_blocking=True)
 
                 with torch.autocast(
                     device_type=self.device.type, enabled=self.amp_enabled
                 ):
-                    logits = self.model(images)
+                    logits = self.model(inputs)
                     loss = self.criterion(logits, targets)
                     if train:
                         loss = loss / grad_accum
@@ -264,8 +264,8 @@ class Trainer:
                 batch_loss = reduce_mean(batch_loss, self.dist_ctx)
                 top1 = accuracy(logits.detach(), targets, topk=(1,))[0]
 
-                loss_meter.update(batch_loss.item(), n=images.size(0))
-                acc_meter.update(top1, n=images.size(0))
+                loss_meter.update(batch_loss.item(), n=inputs.size(0))
+                acc_meter.update(top1, n=inputs.size(0))
                 pbar.set_postfix(loss=loss_meter.avg, acc=acc_meter.avg)
 
         return {"loss": loss_meter.avg, "acc": acc_meter.avg}
@@ -279,16 +279,16 @@ class Trainer:
         model.eval()
 
         loss_meter, acc_meter = AverageMeter(), AverageMeter()
-        for images, targets in tqdm(
+        for inputs, targets in tqdm(
             loader, desc="evaluate", disable=not self.dist_ctx.is_main_process
         ):
-            images = images.to(self.device, non_blocking=True)
+            inputs = inputs.to(self.device, non_blocking=True)
             targets = targets.to(self.device, non_blocking=True)
             with torch.autocast(device_type=self.device.type, enabled=self.amp_enabled):
-                logits = model(images)
+                logits = model(inputs)
                 loss = self.criterion(logits, targets)
             top1 = accuracy(logits, targets, topk=(1,))[0]
-            loss_meter.update(loss.item(), n=images.size(0))
-            acc_meter.update(top1, n=images.size(0))
+            loss_meter.update(loss.item(), n=inputs.size(0))
+            acc_meter.update(top1, n=inputs.size(0))
 
         return {"loss": loss_meter.avg, "acc": acc_meter.avg}

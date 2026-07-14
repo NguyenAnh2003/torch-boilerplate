@@ -1,18 +1,3 @@
-"""Main training entry point.
-
-Single GPU / CPU:
-    python train.py
-
-Override config from CLI (Hydra):
-    python train.py model=resnet data=cifar10 train.lr=1e-3 train.epochs=100
-
-Multi-GPU (DDP) on one node with 4 GPUs:
-    torchrun --nproc_per_node=4 train.py distributed.enabled=true
-
-Resume from a checkpoint:
-    python train.py train.resume_from=outputs/.../checkpoints/checkpoint_best.pt
-"""
-
 from __future__ import annotations
 
 import logging
