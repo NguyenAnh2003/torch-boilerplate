@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import Any, Optional
 import torch.nn as nn
+import torch
 
 
 @dataclass
@@ -11,15 +12,10 @@ class BaseModelOutput:
 class BaseModel(nn.Module):
     def __init__(self):
         super.__init__(BaseModel)
-        self.loss_func = None
+        self.loss_func = nn.CrossEntropyLoss()
 
     def compute_loss(self, outputs, targets):
-        loss = self.loss_func(outputs, targets)
-        return loss
+        raise ValueError("Not Implement yet")
 
-    def forward(self, inputs, labels: Optional[Any] = None):
-        
-        if labels is not None:
-            pass
-        
-        return BaseModelOutput()
+    def forward(self, inputs: torch.Tensor, labels: Optional[torch.Tensor] = None):
+        raise ValueError("Not Implement yet")
