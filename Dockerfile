@@ -6,6 +6,8 @@ ENV LC_ALL C.UTF-8
 
 ARG DEBIAN_FRONTEND=noninteractive
 
+WORKDIR /workspace
+
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     libtool \
@@ -30,9 +32,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gfortran \
     && rm -rf /var/lib/apt/lists/*
 
+COPY requirements.txt .
+
 RUN pip install --no-cache-dir \
     pip install --no-cache-dir requirements.txt
 
 ENV PYTHONPATH /workspace:$PYTHONPATH
-
-WORKDIR /workspace
