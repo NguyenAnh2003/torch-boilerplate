@@ -1,5 +1,5 @@
 import argparse
-
+from omegaconf import OmegaConf
 
 def add_training_args(parser: argparse.ArgumentParser) -> None:
     g = parser.add_argument_group("training")
@@ -64,52 +64,6 @@ def add_training_args(parser: argparse.ArgumentParser) -> None:
         help="path to a checkpoint to resume training from",
     )
 
-
-def add_model_args(parser: argparse.ArgumentParser) -> None:
-    g = parser.add_argument_group("model")
-    g.add_argument(
-        "--model",
-        type=str,
-        default="",
-        help="which model target to build",
-    )
-    g.add_argument("--num-classes", type=int, default=10)
-
-    # resnet-specific
-    g.add_argument(
-        "--variant",
-        type=str,
-        default="",
-    )
-    g.add_argument("--pretrained", action=argparse.BooleanOptionalAction, default=False)
-
-
-def add_data_args(parser: argparse.ArgumentParser) -> None:
-    g = parser.add_argument_group("data")
-    g.add_argument(
-        "--data",
-        type=str,
-        default="",
-        help="which dataset to use",
-    )
-    g.add_argument("--data-root", type=str, default="./data")
-    g.add_argument("--num-workers", type=int, default=4)
-    g.add_argument("--pin-memory", action=argparse.BooleanOptionalAction, default=True)
-    g.add_argument(
-        "--persistent-workers", action=argparse.BooleanOptionalAction, default=True
-    )
-    g.add_argument("--batch-size", type=int, default=128)
-    g.add_argument("--val-split", type=float, default=0.1)
-    g.add_argument("--augment", action=argparse.BooleanOptionalAction, default=True)
-
-
-def get_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="torch-template training CLI")
-
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument(
-        "--device", type=str, default="cuda", choices=["cuda", "cpu", "mps"]
-    )
     parser.add_argument(
         "--experiment-name",
         type=str,
@@ -148,8 +102,64 @@ def get_parser() -> argparse.ArgumentParser:
     log.add_argument("--wandb-project", type=str, default="torch-template")
     log.add_argument("--log-every-n-steps", type=int, default=50)
 
-    add_model_args(parser)
-    add_data_args(parser)
-    add_training_args(parser)
+def add_model_args(parser: argparse.ArgumentParser) -> None:
+    g = parser.add_argument_group("model")
+    g.add_argument(
+        "--model",
+        type=str,
+        default="",
+        help="which model target to build",
+    )
+    g.add_argument("--num-classes", type=int, default=10)
+
+    # resnet-specific
+    g.add_argument(
+        "--variant",
+        type=str,
+        default="",
+    )
+    g.add_argument("--pretrained", action=argparse.BooleanOptionalAction, default=False)
+
+
+def add_data_args(parser: argparse.ArgumentParser) -> None:
+    g = parser.add_argument_group("data")
+    g.add_argument(
+        "--data-train",
+        type=str,
+        default="",
+        help="which dataset to use",
+    )
+    g.add_argument(
+        "--data-val",
+        type=str,
+        default="",
+        help="which dataset to use",
+    )
+    g.add_argument(
+        "--data-test",
+        type=str,
+        default="",
+        help="which dataset to use",
+    )
+    g.add_argument("--data-root", type=str, default="./data")
+    g.add_argument("--num-workers", type=int, default=4)
+    g.add_argument("--pin-memory", action=argparse.BooleanOptionalAction, default=True)
+    g.add_argument(
+        "--persistent-workers", action=argparse.BooleanOptionalAction, default=True
+    )
+    g.add_argument("--batch-size", type=int, default=128)
+    g.add_argument("--augment", action=argparse.BooleanOptionalAction, default=True)
+
+
+def get_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="torch-template training CLI")
+
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--device", type=str, default="cuda", choices=["cuda", "cpu", "mps"]
+    )
 
     return parser
+
+def get_configs(yml_path: str) -> DictConfig:
+    return OmegaConf.load(yml_path)

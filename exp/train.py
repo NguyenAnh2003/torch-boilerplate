@@ -12,7 +12,7 @@ from modules.submodules.trainer import Trainer
 from modules.submodules.distributed import cleanup_distributed, setup_distributed
 from modules.submodules.logger import ExperimentLogger, setup_logging
 from modules.utils.seed import seed_everything
-
+from modules.utils.utils import get_configs
 
 @hydra.main(version_base=None, config_path="configs", config_name="config")
 def main(cfg: DictConfig) -> None:
@@ -75,4 +75,10 @@ def main(cfg: DictConfig) -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from modules.utils.utils import get_parser, add_training_args
+    parser = get_parser()
+    parser = add_training_args(parser)
+    args = parser.parse_args()
+
+    cfg = get_configs(args.data_train)
+    main(cfg)
