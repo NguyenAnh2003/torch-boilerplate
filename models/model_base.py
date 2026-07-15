@@ -6,12 +6,12 @@ import torch
 
 @dataclass
 class BaseModelOutput:
-    logits: nn.Tensor
-    loss: nn.Tensor
+    logits: torch.Tensor
+    loss: torch.Tensor
 
 class BaseModel(nn.Module):
-    def __init__(self):
-        super.__init__(BaseModel)
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
         self.loss_func = nn.CrossEntropyLoss()
 
     def compute_loss(self, outputs, targets):

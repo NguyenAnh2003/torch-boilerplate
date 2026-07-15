@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
-
+from typing import Any
 import torch
 import torch.nn as nn
 
@@ -19,7 +19,7 @@ class ModelEMA:
     """
 
     def __init__(
-        self, model: nn.Module, decay: float = 0.999, device: str | None = None
+        self, model: nn.Module, decay: float = 0.999, device: str | Any = None
     ):
         self.module = deepcopy(model).eval()
         self.decay = decay

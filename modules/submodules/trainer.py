@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import logging
-import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -57,7 +56,7 @@ class Trainer:
         if dist_ctx.enabled:
             self.model = DDP(
                 self.raw_model,
-                device_ids=[dist_ctx.local_rank] if device.type == "cuda" else None,
+                device_ids=[dist_ctx.local_rank],
                 find_unused_parameters=cfg.distributed.get(
                     "find_unused_parameters", False
                 ),

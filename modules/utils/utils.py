@@ -1,5 +1,5 @@
 import argparse
-from omegaconf import OmegaConf
+from omegaconf import OmegaConf, DictConfig
 
 def add_training_args(parser: argparse.ArgumentParser) -> None:
     g = parser.add_argument_group("training")

@@ -42,8 +42,8 @@ class ExperimentLogger:
         log_dir: str | Path,
         use_tensorboard: bool = True,
         use_wandb: bool = False,
-        wandb_project: str | None = None,
-        wandb_config: dict | None = None,
+        wandb_project: str | Any = None,
+        wandb_config: dict | Any = None,
         is_main_process: bool = True,
     ):
         self.is_main_process = is_main_process

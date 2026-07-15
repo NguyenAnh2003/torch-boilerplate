@@ -77,7 +77,7 @@ def main(cfg: DictConfig) -> None:
 if __name__ == "__main__":
     from modules.utils.utils import get_parser, add_training_args
     parser = get_parser()
-    parser = add_training_args(parser)
+    add_training_args(parser)
     args = parser.parse_args()
 
     cfg = get_configs(args.data_train)
