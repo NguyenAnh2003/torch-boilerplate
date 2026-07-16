@@ -3,6 +3,7 @@ from omegaconf import OmegaConf, DictConfig
 from dataclasses import dataclass
 import torch
 from typing import Optional, Callable
+from modules.submodules.tokenizers import build_tokenizer
 
 @dataclass
 class ItemOutput:
@@ -14,7 +15,7 @@ class BaseModelDataset(Dataset):
         super().__init__()
         self.cfg = cfg
         self.vocab_size = cfg.vocab_size
-        self.tokenizer = None
+        self.tokenizer = build_tokenizer(self.cfg)
         self.dataset = self.setup_ds()
         self.transform = transform
 
@@ -25,5 +26,4 @@ class BaseModelDataset(Dataset):
         return
 
     def __len__(self) -> int:
-        assert self.dataset is not None
         return len(self.dataset)
