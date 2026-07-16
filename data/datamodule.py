@@ -4,10 +4,10 @@ from omegaconf import DictConfig
 from torch.utils.data import DataLoader, Dataset
 from torch.utils.data.distributed import DistributedSampler
 
-from modules.utils.registry import build_datasets
 from modules.submodules.distributed import DistributedContext
 from modules.utils.seed import worker_init_fn
-
+from typing import Optional, Tuple
+from data.data_modeling import BaseModelDataset
 
 class DataModule:
     """DDP-aware DataLoader factory. Resolves the actual train/val/test
@@ -15,16 +15,23 @@ class DataModule:
     any specific dataset itself.
     """
 
-    def __init__(self, cfg: DictConfig, dist_ctx: DistributedContext):
+    def __init__(self, cfg: DictConfig, dist_ctx: DistributedContext, transform):
         self.cfg = cfg
         self.dist_ctx = dist_ctx
         self.train_dataset: Dataset | None = None
         self.val_dataset: Dataset | None = None
         self.test_dataset: Dataset | None = None
         self._train_sampler: DistributedSampler | None = None
+        self.transform = transform
+
+    def build_datasets(self, cfg: DictConfig) -> Tuple[Dataset, Dataset, Dataset]:
+        train_ds: Dataset = BaseModelDataset(cfg, self.transform)
+        val_ds: Dataset = BaseModelDataset(cfg, self.transform)
+        test_ds: Dataset = BaseModelDataset(cfg, self.transform)
+        return train_ds, val_ds, test_ds
 
     def setup(self) -> None:
-        self.train_dataset, self.val_dataset, self.test_dataset = build_datasets(self.cfg)
+        self.train_dataset, self.val_dataset, self.test_dataset = self.build_datasets(self.cfg)
 
     def _make_loader(self, dataset: Dataset, shuffle: bool, batch_size: int, is_train: bool = False) -> DataLoader:
         sampler = None
