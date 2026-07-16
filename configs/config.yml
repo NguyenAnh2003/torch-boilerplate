@@ -1,0 +1,31 @@
+# Top-level Hydra composition root.
+# Override any value from the CLI, e.g.:
+#   python train.py train.lr=1e-3 model=resnet data=cifar10 train.amp=false
+defaults:
+  - model: simple_cnn
+  - data: cifar10
+  - train: train
+  - _self_
+
+seed: 42
+device: cuda # cuda | cpu | mps
+experiment_name: ${model.name}_${data.name}
+output_dir: outputs/${experiment_name}/${now:%Y-%m-%d_%H-%M-%S}
+
+distributed:
+  enabled: false
+  backend: nccl
+  find_unused_parameters: false
+
+logging:
+  level: INFO
+  tensorboard: true
+  wandb: false
+  wandb_project: torch-template
+  log_every_n_steps: 50
+
+hydra:
+  run:
+    dir: ${output_dir}
+  job:
+    chdir: false

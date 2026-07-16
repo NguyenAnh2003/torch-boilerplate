@@ -1,0 +1,6 @@
+name: simple_cnn
+target: simple_cnn
+num_classes: 10
+in_channels: 3
+base_channels: 32
+dropout: 0.1
