@@ -19,6 +19,7 @@ def register_model(name: str) -> Callable:
 
 
 def build_model(cfg: DictConfig) -> nn.Module:
+    import models
     if cfg.target not in _MODEL_REGISTRY:
         raise ValueError(
             f"Unknown model target '{cfg.target}'. Available: {sorted(_MODEL_REGISTRY)}"
