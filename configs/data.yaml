@@ -4,7 +4,11 @@ target: simple_cnn
 num_classes: 10
 vocab_size: 10
 tokenizer: "sentencepiece"
-model_path: ""
+model_path: "/mnt/resources/bpe-model/sentencepiece.bpe.model"
 in_channels: 3
 base_channels: 32
 dropout: 0.1
+batch_size: 16
+num_workers: 16
+pin_memory: true
+persistent_workers: true
