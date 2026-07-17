@@ -1,5 +1,6 @@
 import argparse
-from omegaconf import OmegaConf, DictConfig
+from omegaconf import OmegaConf, DictConfig, ListConfig
+from typing import Union
 
 def add_training_args(parser: argparse.ArgumentParser) -> None:
     g = parser.add_argument_group("training")
@@ -160,6 +161,3 @@ def get_parser() -> argparse.ArgumentParser:
     )
 
     return parser
-
-def get_configs(yml_path: str) -> DictConfig:
-    return OmegaConf.load(yml_path)

@@ -12,13 +12,16 @@ from modules.submodules.trainer import Trainer
 from modules.submodules.distributed import cleanup_distributed, setup_distributed
 from modules.submodules.logger import ExperimentLogger, setup_logging
 from modules.utils.seed import seed_everything
-from modules.utils.utils import get_configs
+from data.transforms import build_transforms
+import os
 
-@hydra.main(version_base=None, config_path="configs", config_name="config")
+config_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "configs"))
+@hydra.main(version_base=None, config_path=config_dir, config_name="config")
 def main(cfg: DictConfig) -> None:
     # setup_distributed() auto no-ops (returns a disabled context) unless launched via torchrun,
     # so it's always safe to call regardless of cfg.distributed.enabled.
     dist_ctx = setup_distributed(backend=cfg.distributed.backend)
+    transform = build_transforms()
 
     logger = setup_logging(level=cfg.logging.level, rank=dist_ctx.rank)
     if dist_ctx.is_main_process:
@@ -36,7 +39,7 @@ def main(cfg: DictConfig) -> None:
             cfg.device if not dist_ctx.enabled else f"cuda:{dist_ctx.local_rank}"
         )
 
-    datamodule = DataModule(cfg.data, dist_ctx)
+    datamodule = DataModule(cfg.data, dist_ctx, transform)
     datamodule.setup()
     train_loader = datamodule.train_dataloader()
     val_loader = datamodule.val_dataloader()
@@ -75,10 +78,4 @@ def main(cfg: DictConfig) -> None:
 
 
 if __name__ == "__main__":
-    from modules.utils.utils import get_parser, add_training_args
-    parser = get_parser()
-    add_training_args(parser)
-    args = parser.parse_args()
-
-    cfg = get_configs(args.data_train)
-    main(cfg)
+    main()

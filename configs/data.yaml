@@ -1,6 +1,10 @@
+# @package data
 name: simple_cnn
 target: simple_cnn
 num_classes: 10
+vocab_size: 10
+tokenizer: "sentencepiece"
+model_path: ""
 in_channels: 3
 base_channels: 32
 dropout: 0.1

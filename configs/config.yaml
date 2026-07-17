@@ -1,10 +1,9 @@
 # Top-level Hydra composition root.
 # Override any value from the CLI, e.g.:
-#   python train.py train.lr=1e-3 model=resnet data=cifar10 train.amp=false
 defaults:
-  - model: simple_cnn
-  - data: cifar10
-  - train: train
+  - model: model
+  - data
+  - train
   - _self_
 
 seed: 42
