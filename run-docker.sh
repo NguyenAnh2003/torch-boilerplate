@@ -2,7 +2,7 @@ docker rm -f trainer
 
 HUB_NAME="trainer"
 IMAGE_NAME="template-trainer"
-HOME_DIR="/home/vkuai/nguyenanh/torch-boilerplate"
+HOME_DIR="${1:-$(pwd)}"
 DATA_DIR=""
 
 docker run --name=$HUB_NAME \
@@ -11,5 +11,5 @@ docker run --name=$HUB_NAME \
   -it $IMAGE_NAME \
   /bin/bash
 
-
-#  -v $DATA_DIR:/mnt/data/ \
+# bpe model: -v
+# data: -v $DATA_DIR:/mnt/data/ \
