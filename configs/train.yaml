@@ -10,7 +10,7 @@ scheduler:
   warmup_epochs: 5
   min_lr_ratio: 0.01
 
-amp: true
+amp: false
 grad_accum_steps: 1
 grad_clip_norm: 1.0
 
