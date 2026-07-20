@@ -18,11 +18,12 @@ class DataModule:
     def __init__(self, cfg: DictConfig, dist_ctx: DistributedContext, transform):
         self.cfg = cfg
         self.dist_ctx = dist_ctx
-        self.train_dataset: Dataset | None = None
-        self.val_dataset: Dataset | None = None
-        self.test_dataset: Dataset | None = None
+        self.train_dataset: Dataset = None
+        self.val_dataset: Dataset = None
+        self.test_dataset: Dataset = None
         self._train_sampler: DistributedSampler | None = None
         self.transform = transform
+        self.setup()
 
     def build_datasets(self, cfg: DictConfig) -> Tuple[Dataset, Dataset, Dataset]:
         train_ds: Dataset = BaseModelDataset(cfg, self.transform)
