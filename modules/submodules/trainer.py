@@ -50,7 +50,7 @@ class Trainer:
 
         self.raw_model = model.to(device)
         if cfg.train.compile:
-            self.raw_model = torch.compile(self.raw_model)  # type: ignore[assignment]
+            self.raw_model = torch.compile(self.raw_model, mode="reduce-overhead")  # type: ignore[assignment]
 
         self.model: nn.Module = self.raw_model
         if dist_ctx.enabled:
